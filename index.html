@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treena - Seu Treinador de Entrevistas</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>Treena</h1>
+            <nav>
+                <ul>
+                    <li><a href="#simulacao">Simulação</a></li>
+                    <li><a href="#feedback">Feedback</a></li>
+                    <li><a href="#gamificacao">Gamificação</a></li>
+                    <li><a href="#comunidade">Comunidade</a></li>
+                    <li><a href="#acessibilidade">Acessibilidade</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h2>Seu treinador de entrevistas de bolso</h2>
+            <p>Prepare-se para o sucesso profissional com simulações realistas, feedback inteligente e uma comunidade que te apoia. Transforme nervosismo em confiança!</p>
+            <button class="btn" onclick="document.getElementById('simulacao').scrollIntoView({behavior: 'smooth'})">Começar a Treinar</button>
+        </section>
+
+        <section id="simulacao">
+            <h2>🎯 Simulação de Entrevistas</h2>
+            <div class="content">
+                <p>Escolha sua trilha profissional e inicie uma simulação personalizada. Nossa IA adaptativa ajusta as perguntas com base no seu desempenho em tempo real.</p>
+                
+                <div>
+                    <label for="trilha-profissional" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Escolha sua trilha profissional:</label>
+                    <select id="trilha-profissional">
+                        <option value="">Selecione uma trilha...</option>
+                        <option value="vendas">💼 Vendas</option>
+                        <option value="administrativo">📊 Administrativo</option>
+                    </select>
+                </div>
+                
+                <button id="iniciar-simulacao" class="btn">Iniciar Simulação</button>
+                
+                <div id="pergunta-ia" style="display: none;">
+                    <strong>Pergunta:</strong> <span id="pergunta-texto"></span>
+                </div>
+                
+                <div id="area-resposta" style="display: none;">
+                    <label for="resposta-usuario" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Sua resposta:</label>
+                    <textarea id="resposta-usuario" placeholder="Digite sua resposta aqui... Use a técnica STAR (Situação, Tarefa, Ação, Resultado) para estruturar melhor sua resposta."></textarea>
+                    <button id="enviar-resposta" class="btn btn-secondary">Enviar Resposta</button>
+                </div>
+                
+                <div id="progresso-simulacao" style="display: none;">
+                    <p><strong>Progresso:</strong> <span id="pergunta-atual">1</span> de <span id="total-perguntas">3</span> perguntas</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback">
+            <h2>📈 Feedback Personalizado</h2>
+            <div class="content">
+                <p>Receba análise detalhada da sua performance com insights acionáveis para melhorar suas habilidades de entrevista.</p>
+                
+                <div id="feedback-container" style="display: none;">
+                    <div id="feedback-texto"></div>
+                    <div id="pontos-fortes"></div>
+                    <div id="pontos-melhoria"></div>
+                    <div id="recomendacoes"></div>
+                </div>
+                
+                <div id="analise-voz" style="display: none;">
+                    <h3>🎤 Análise de Voz (Simulada)</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background-color: var(--background-light); border-radius: var(--border-radius);">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--primary-color);" id="tom-voz">85%</div>
+                            <div>Tom de Voz</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: var(--background-light); border-radius: var(--border-radius);">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--secondary-color);" id="pausas">12</div>
+                            <div>Pausas</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: var(--background-light); border-radius: var(--border-radius);">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-color);" id="tempo-resposta">45s</div>
+                            <div>Tempo Médio</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: var(--background-light); border-radius: var(--border-radius);">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--primary-color);" id="seguranca">78%</div>
+                            <div>Segurança</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gamificacao">
+            <h2>🏆 Gamificação</h2>
+            <div class="content">
+                <p>Acumule pontos, desbloqueie conquistas e troque por mentorias exclusivas e conteúdos especiais!</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                    <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; border-radius: var(--border-radius); box-shadow: var(--shadow-medium);">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">💎</div>
+                        <div style="font-size: 2rem; font-weight: 700;" id="pontos">0</div>
+                        <div>Pontos Acumulados</div>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, var(--secondary-color), #059669); color: white; border-radius: var(--border-radius); box-shadow: var(--shadow-medium);">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎖️</div>
+                        <div style="font-size: 2rem; font-weight: 700;" id="nivel">1</div>
+                        <div>Nível Atual</div>
+                    </div>
+                </div>
+                
+                <div id="conquistas">
+                    <div style="text-align: center; color: var(--text-secondary);">Nenhuma conquista ainda. Complete sua primeira simulação!</div>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <h3>🎁 Loja de Recompensas</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div style="padding: 1rem; border: 2px solid var(--border-color); border-radius: var(--border-radius); text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💬</div>
+                            <div style="font-weight: 600;">Mentoria 30min</div>
+                            <div style="color: var(--accent-color); font-weight: 700;">100 pontos</div>
+                        </div>
+                        <div style="padding: 1rem; border: 2px solid var(--border-color); border-radius: var(--border-radius); text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📚</div>
+                            <div style="font-weight: 600;">Conteúdo Premium</div>
+                            <div style="color: var(--accent-color); font-weight: 700;">50 pontos</div>
+                        </div>
+                        <div style="padding: 1rem; border: 2px solid var(--border-color); border-radius: var(--border-radius); text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🎯</div>
+                            <div style="font-weight: 600;">Desafio Especial</div>
+                            <div style="color: var(--accent-color); font-weight: 700;">75 pontos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comunidade">
+            <h2>👥 Comunidade Treena</h2>
+            <div class="content">
+                <p>Conecte-se com outros usuários, compartilhe experiências e receba suporte de mentores especializados.</p>
+                
+                <div id="forum">
+                    <h3>💬 Fórum da Comunidade</h3>
+                    <div id="posts">
+                        <div class="post">
+                            <p><strong>Maria Silva:</strong> Acabei de completar minha primeira simulação para vendas! As dicas sobre objeções foram muito úteis. 🚀</p>
+                            <small>Há 2 horas</small>
+                        </div>
+                        <div class="post">
+                            <p><strong>João Santos:</strong> Alguém tem dicas para entrevistas na área administrativa? Tenho uma entrevista importante na próxima semana!</p>
+                            <small>Há 5 horas</small>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <label for="novo-post" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Compartilhe sua experiência:</label>
+                        <textarea id="novo-post" placeholder="Escreva seu post aqui... Compartilhe dicas, experiências ou faça perguntas para a comunidade!"></textarea>
+                        <button id="publicar-post" class="btn btn-accent">Publicar Post</button>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-radius: var(--border-radius); border: 1px solid #0ea5e9;">
+                    <h3>🎓 Mentores Disponíveis</h3>
+                    <p>Nossos mentores especializados estão prontos para te ajudar:</p>
+                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                        <li><strong>Ana Costa</strong> - Especialista em Vendas (10 anos de experiência)</li>
+                        <li><strong>Carlos Lima</strong> - Gestor Administrativo (8 anos de experiência)</li>
+                        <li><strong>Fernanda Rocha</strong> - RH e Recrutamento (12 anos de experiência)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="acessibilidade">
+            <h2>♿ Acessibilidade</h2>
+            <div class="content">
+                <p>Recursos inclusivos para garantir que todos tenham acesso a oportunidades de crescimento profissional.</p>
+                
+                <div class="content">
+                    <button id="toggle-libras" class="btn">🤟 Suporte a Libras</button>
+                    <button id="toggle-narracao" class="btn btn-secondary">🔊 Modo Narrado</button>
+                    <button id="toggle-neurodivergente" class="btn btn-accent">🧠 Interface Adaptada</button>
+                    <button id="toggle-alto-contraste" class="btn">🔍 Alto Contraste</button>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 1.5rem; background-color: var(--background-light); border-radius: var(--border-radius);">
+                    <h3>🌟 Recursos de Inclusão</h3>
+                    <ul style="margin-top: 1rem; line-height: 1.8;">
+                        <li><strong>Libras:</strong> Interpretação em Língua Brasileira de Sinais</li>
+                        <li><strong>Narração:</strong> Leitura de tela para pessoas com deficiência visual</li>
+                        <li><strong>Interface Adaptada:</strong> Personalização para neurodivergentes</li>
+                        <li><strong>Baixa Conectividade:</strong> Funciona com internet limitada</li>
+                        <li><strong>Responsivo:</strong> Otimizado para todos os dispositivos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Treena. Transformando vidas através da preparação profissional inclusiva.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Desenvolvido com ❤️ para jovens em busca de oportunidades</p>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
+
+
